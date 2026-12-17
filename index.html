@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A local-first workspace for analyzing and reducing unnecessary AI prompt tokens.">
+  <title>TokenWise — AI Token Optimizer</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TokenWise home"><span class="brand-mark">T</span><span>TokenWise</span><small>AI TOKEN OPTIMIZER</small></a>
+    <div class="top-actions"><span class="local-pill"><i></i> Local processing</span><button id="installBtn" class="quiet hidden">Install app</button></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">WRITE LESS. PRESERVE MORE.</div>
+      <h1>Make every token<br><em>earn its place.</em></h1>
+      <p>Analyze prompts, remove avoidable repetition, and compare token estimates before sending work to an AI model.</p>
+    </section>
+
+    <section class="metrics" aria-live="polite">
+      <article class="metric"><span>ORIGINAL ESTIMATE</span><strong id="originalTokens">0</strong><small>tokens</small></article>
+      <article class="metric"><span>OPTIMIZED ESTIMATE</span><strong id="optimizedTokens">0</strong><small>tokens</small></article>
+      <article class="metric accent"><span>ESTIMATED SAVINGS</span><strong id="savings">0%</strong><small id="savedTokens">0 tokens saved</small></article>
+    </section>
+
+    <section class="workspace">
+      <div class="panel editor-panel">
+        <div class="panel-head"><div><span class="step">01</span><h2>Source prompt</h2></div><div class="head-actions"><button id="sampleBtn" class="text-btn">Load sample</button><button id="clearBtn" class="text-btn">Clear</button></div></div>
+        <textarea id="source" spellcheck="false" placeholder="Paste your system prompt, instructions, or context here…"></textarea>
+        <div class="field-foot"><span id="sourceStats">0 characters · 0 words</span><span>Input stays on this device</span></div>
+      </div>
+
+      <div class="controls">
+        <div class="control-title"><span class="step">02</span><h2>Optimization settings</h2></div>
+        <label class="setting"><span><b>Conservative cleanup</b><small>Remove duplicate lines, filler, and whitespace.</small></span><input id="cleanup" type="checkbox" checked><i></i></label>
+        <label class="setting"><span><b>Compact phrasing</b><small>Replace common wordy expressions.</small></span><input id="compact" type="checkbox" checked><i></i></label>
+        <label class="setting"><span><b>Preserve line structure</b><small>Keep headings, lists, and paragraph breaks.</small></span><input id="preserve" type="checkbox" checked><i></i></label>
+        <label class="budget-setting"><span>Target token budget <small>(optional)</small></span><input id="budget" type="number" min="0" placeholder="No limit"></label>
+        <button id="optimizeBtn" class="primary">Optimize prompt <span>→</span></button>
+        <p class="fineprint">Optimization is deterministic and local. Review the output: no automated rewrite can guarantee perfect semantic equivalence.</p>
+      </div>
+
+      <div class="panel output-panel">
+        <div class="panel-head"><div><span class="step">03</span><h2>Optimized prompt</h2></div><div class="head-actions"><button id="copyBtn" class="text-btn">Copy</button><button id="downloadBtn" class="text-btn">Download .txt</button></div></div>
+        <textarea id="output" spellcheck="false" placeholder="Your optimized prompt will appear here…" aria-label="Optimized prompt"></textarea>
+        <div class="field-foot"><span id="outputStats">0 characters · 0 words</span><span id="budgetStatus">Ready to optimize</span></div>
+      </div>
+    </section>
+
+    <section class="insights">
+      <div class="insight-heading"><div><span class="step">04</span><h2>Optimization report</h2></div><span id="reportLabel">Awaiting analysis</span></div>
+      <div id="report" class="report-grid">
+        <article><b>What this tool checks</b><p>Repeated lines, common filler phrases, verbose expressions, excess whitespace, and token budget.</p></article>
+        <article><b>What it will not do</b><p>It will not silently delete unique requirements, invent summaries, or claim exact model token counts.</p></article>
+      </div>
+    </section>
+
+    <footer><span>TokenWise v1.0.0</span><span>Local-first · No account · No API key</span><span id="installStatus">Works in modern browsers</span></footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
